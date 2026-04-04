@@ -32,16 +32,16 @@ run clean prompt
 run corrupt prompt
 run clean prompt again but at each layer swap(patch) the activations  of the corrupt prompt
 if prediction flips to corrupt you will now know where the info lives
-```
-    def patch_residual_stream(activations, hook, layer="blocks.6.hook_resid_post", pos=5):
-    # The residual stream dimensions are [batch, position, d_embed]
-    activations[:, pos, :] = corrupt_cache[layer][:, pos, :]
-    return activations
+    ```
+        def patch_residual_stream(activations, hook, layer="blocks.6.hook_resid_post", pos=5):
+        # The residual stream dimensions are [batch, position, d_embed]
+        activations[:, pos, :] = corrupt_cache[layer][:, pos, :]
+        return activations
 
-    # add_hook takes 2 args: Where to insert the patch,
-    # and the function providing the updated activations
-    model.add_hook("blocks.6.hook_resid_post", patch_residual_stream)
+        # add_hook takes 2 args: Where to insert the patch,
+        # and the function providing the updated activations
+        model.add_hook("blocks.6.hook_resid_post", patch_residual_stream)
+    ```
 ```
-
 
 
