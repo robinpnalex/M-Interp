@@ -45,3 +45,29 @@ if prediction flips to corrupt you will now know where the info lives
 ```
 
 
+## Day 2
+useful information tends to move rightward
+
+![Residual stream plot](images/residstream.png)
+
+
+## Day 3
+
+### ATTENTION HEAD PATCHING
+
+#### attention head hooks
+
+```
+blocks.0.attn.hook_q ---> dim([batch, position, head, d_head])
+batch - number of prompts/input
+pos - position of token
+head - which attention head(12)
+d_head - size of each attention head
+```
+
+attention score:
+``` 
+blocks.0.attn.hook_attn_scores[batch, head, dst, src] --- raw attention score for first block
+dst - query
+src - key
+```
