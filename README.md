@@ -55,7 +55,7 @@ useful information tends to move rightward
 
 ### ATTENTION HEAD PATCHING
 
-#### attention head hooks
+- attention head hooks
 
 ```
 blocks.0.attn.hook_q ---> dim([batch, position, head, d_head])
@@ -65,9 +65,29 @@ head - which attention head(12)
 d_head - size of each attention head
 ```
 
-attention score:
+- attention score:
 ``` 
 blocks.0.attn.hook_attn_scores[batch, head, dst, src] --- raw attention score for first block
 dst - query
 src - key
+
+
+#calc:
+k = cache["blocks.0.attn.hook_k"][0, 4, 1, :]
+q = cache["blocks.0.attn.hook_q"][0, 5, 1, :]
+k @ q / math.sqrt(model.cfg.d_head)
 ```
+- attention prob after softmax:
+```
+blocks.0.attn.hook_pattern[batch, head, dst, src]
+```
+
+```blocks.0.attn.hook_pattern[batch, head, dst, src]```: Z vector 
+
+
+- final residual stream output at each pos
+```
+blocks.0.attn.hook_result[batch, position, head, d_embed]
+```
+
+which __attention head__ in each layer causes information movement
