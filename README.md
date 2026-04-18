@@ -102,3 +102,10 @@ for more indepth/accurate analysis:
 
 its clear that 1.1 and 1.6 are main heads responsible for moving info
 
+### INTUITION
+
+- Last token Alex = search query.
+- Model scans earlier text to find which positions the pos lit up in earlier layer(for us pos 4,ie Alex).
+- Once found, it checks which positons after that it lit up and sees that it is highly likely that this is the next token(Hart- pos5) that must be predicted.
+- Then it outputs Hart at the end.
+
