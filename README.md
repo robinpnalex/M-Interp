@@ -90,4 +90,15 @@ blocks.0.attn.hook_pattern[batch, head, dst, src]
 blocks.0.attn.hook_result[batch, position, head, d_embed]
 ```
 
-which __attention head__ in each layer causes information movement
+which __attention head__ in each layer causes information movement---> __ATTENTION HEAD PATCH__
+
+![attention head patching](images/attentionheadstream.png)
+
+but above thing patches all token positions at once
+
+for more indepth/accurate analysis:
+
+![attn head pos patching](/images/attentionpatchpos.png)
+
+its clear that 1.1 and 1.6 are main heads responsible for moving info
+
